@@ -1,4 +1,4 @@
-## implimenting SVC
+## Implementing SVC
 To learn SVM in practice, treat sklearn.svm as several related tools, not one algorithm.
 
 Main estimators in scikit-learn:
