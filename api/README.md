@@ -18,7 +18,11 @@ Features used:
 
 ## Model
 
-The API uses the best-performing ensemble model from the Precision Agriculture project.
+The API serves `crop_model.pkl`, a scikit-learn `RandomForestClassifier`
+(`n_estimators=200`, `max_depth=None`, saved with scikit-learn 1.9.0) trained for
+the Precision Agriculture project. Note: the notebook's GridSearchCV winner used
+`max_depth=10`, `n_estimators=300`, so the F1 scores below are the notebook's
+results and were not measured on this exact file.
 
 Algorithms evaluated:
 
@@ -42,7 +46,13 @@ pip install -r requirements.txt
 
 ## Run the API
 
+Run from inside `api/` (the model is loaded from the working directory):
+
 uvicorn app:app --reload
+
+## Tests
+
+From the repo root: `python -m pytest -q api` (needs `pytest` and `httpx`).
 
 ## API Documentation
 
